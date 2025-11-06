@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年9月度 エグゼクティブサマリー</title>
+    <style>
+        body {
+            font-family: 'Hiragino Sans', 'ヒラギノ角ゴシック', 'Yu Gothic', 'メイリオ', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .slide {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .kpi-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+        .kpi-title {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .kpi-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .kpi-change {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .positive {
+            color: #27ae60;
+        }
+        .negative {
+            color: #e74c3c;
+        }
+        .neutral {
+            color: #f39c12;
+        }
+        .insights {
+            background: #ecf0f1;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .insights-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .insight-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .insight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+        .insight-icon.success {
+            background: #27ae60;
+        }
+        .insight-icon.warning {
+            background: #f39c12;
+        }
+        .insight-icon.info {
+            background: #3498db;
+        }
+        .insight-text {
+            flex: 1;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        .recommendations {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+        .recommendations-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .recommendation-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .recommendation-item {
+            margin-bottom: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .recommendation-item:last-child {
+            border-bottom: none;
+        }
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .chart-container {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .chart-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .metric-bar {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .metric-label {
+            width: 120px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .metric-bar-fill {
+            flex: 1;
+            height: 20px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 10px;
+            margin: 0 15px;
+            position: relative;
+        }
+        .metric-value {
+            width: 80px;
+            text-align: right;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <div class="title">2025年9月度 エグゼクティブサマリー</div>
+            <div class="subtitle">デジタルマーケティング パフォーマンス分析</div>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">関与GMV</div>
+                <div class="kpi-value">¥33.3M</div>
+                <div class="kpi-change positive">前月比 +210%</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">ROAS</div>
+                <div class="kpi-value">75%</div>
+                <div class="kpi-change positive">過去最高</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">CPA</div>
+                <div class="kpi-value">¥3,058</div>
+                <div class="kpi-change positive">-45%改善</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title">新規CV</div>
+                <div class="kpi-value">1,458件</div>
+                <div class="kpi-change negative">前年比 -44%</div>
+            </div>
+        </div>
+
+        <div class="insights">
+            <div class="insights-title">📊 主要な成果と課題</div>
+            
+            <div class="insight-item">
+                <div class="insight-icon success">✓</div>
+                <div class="insight-text">
+                    <strong>効率性の劇的改善:</strong> ROAS 75%は全期間で最高値、2024年9月の28%から47ポイント改善
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <div class="insight-icon success">✓</div>
+                <div class="insight-text">
+                    <strong>コスト効率の最適化:</strong> CPA ¥3,058は過去2番目の優秀な水準、45%削減を実現
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <div class="insight-icon warning">⚠</div>
+                <div class="insight-text">
+                    <strong>絶対的規模の縮小:</strong> GMVは2024年9月比で-18%、新規顧客数も-44%減少
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <div class="insight-icon info">💡</div>
+                <div class="insight-text">
+                    <strong>適度な規模拡大:</strong> 前月比2.1倍の成長で効率を保ちながら規模を拡大
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-title">📈 主要指標の推移（2024年9月 vs 2025年9月）</div>
+            
+            <div class="metric-bar">
+                <div class="metric-label">ROAS</div>
+                <div class="metric-bar-fill" style="width: 75%;"></div>
+                <div class="metric-value">75%</div>
+            </div>
+            
+            <div class="metric-bar">
+                <div class="metric-label">GMV</div>
+                <div class="metric-bar-fill" style="width: 82%;"></div>
+                <div class="metric-value">¥33.3M</div>
+            </div>
+            
+            <div class="metric-bar">
+                <div class="metric-label">新規CV</div>
+                <div class="metric-bar-fill" style="width: 56%;"></div>
+                <div class="metric-value">1,458件</div>
+            </div>
+        </div>
+
+        <div class="recommendations">
+            <div class="recommendations-title">🎯 戦略的推奨事項</div>
+            <div class="recommendation-list">
+                <div class="recommendation-item">
+                    <span class="highlight">効率性の維持:</span> 現在のROAS 75%をベースラインとして維持
+                </div>
+                <div class="recommendation-item">
+                    <span class="highlight">段階的規模拡大:</span> 効率を保ちながら予算を徐々に増加
+                </div>
+                <div class="recommendation-item">
+                    <span class="highlight">新規顧客獲得の強化:</span> 既存の効率性を活かしつつ、新規流入を増加
+                </div>
+                <div class="recommendation-item">
+                    <span class="highlight">次のフェーズ:</span> 効率性を保ちながら規模を拡大する戦略への移行
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
